@@ -115,6 +115,7 @@ def main():
     if total == 0:
         print("error: fetched nothing; keeping previous data", file=sys.stderr)
         return 0 if OUT.exists() else 1
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, sort_keys=True))
     print(f"wrote {total} repos ({errors} errors)")
     return 0
