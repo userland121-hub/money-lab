@@ -1,0 +1,18 @@
+:root{--fg:#1a1d21;--muted:#5f6670;--bg:#fff;--card:#f6f7f9;--acc:#0b6bcb;--line:#e3e6ea}
+@media (prefers-color-scheme:dark){:root{--fg:#e8eaed;--muted:#9aa0a6;--bg:#14161a;--card:#1d2026;--acc:#6cb2ff;--line:#2c3038}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:860px;margin:0 auto;padding:0 20px}
+header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding-top:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+header span{color:var(--muted);font-size:14px}.logo{font-weight:700;font-size:20px;color:var(--fg);text-decoration:none}
+a{color:var(--acc)}h1{font-size:32px;line-height:1.2;margin:28px 0 8px}.lead{font-size:18px;color:var(--muted)}
+.crumb{font-size:14px;color:var(--muted);margin-top:20px}
+table{width:100%;border-collapse:collapse;margin:20px 0;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;text-transform:uppercase;color:var(--muted);letter-spacing:.03em}
+.card{background:var(--card);border-radius:10px;padding:4px 18px 10px;margin:16px 0}.meta{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:0 4px 4px 0}
+.new{font-size:12px;background:#e6f4ea;color:#137333;border-radius:99px;padding:2px 8px;vertical-align:middle}
+.warn{color:#b3261e}.host{border:2px solid var(--acc);border-radius:10px;padding:4px 18px;margin:24px 0}
+.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.grid li{background:var(--card);border-radius:10px;padding:14px}.grid a{text-decoration:none}.grid span{display:block;color:var(--muted);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:12px;padding-bottom:30px;color:var(--muted);font-size:13px}
