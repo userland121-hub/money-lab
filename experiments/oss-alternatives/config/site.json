@@ -1,0 +1,14 @@
+{
+  "_comment": "Fill in the affiliate URLs after you sign up for each program. Empty url = that provider is hidden. Nothing else needs editing.",
+  "site_name": "SelfHostFree",
+  "tagline": "Free, open-source alternatives to paid software, updated daily.",
+  "hosting_affiliates": [
+    {"name": "DigitalOcean", "url": "", "blurb": "Simple droplets; most of these apps have 1-click images or Docker guides."},
+    {"name": "Hetzner", "url": "", "blurb": "Very cheap, powerful VPS in the EU and US."},
+    {"name": "Vultr", "url": "", "blurb": "Many regions worldwide, hourly billing."},
+    {"name": "Linode (Akamai)", "url": "", "blurb": "Reliable VPS with a marketplace of one-click apps."}
+  ],
+  "repo_affiliates": {
+    "_comment": "Optional: some projects sell a hosted/cloud version with an affiliate program, e.g. \"n8n-io/n8n\": \"https://your-affiliate-link\"."
+  }
+}
