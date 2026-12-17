@@ -1,0 +1,24 @@
+# secrets: never commit
+.env
+.env.*
+*.key
+secrets/
+credentials*.json
+
+# private financial exports (bank statements, tax docs)
+private/
+*.ofx
+*.qfx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# build / deps
+node_modules/
+__pycache__/
+.venv/
+dist/
+build/
