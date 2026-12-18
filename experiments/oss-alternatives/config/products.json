@@ -40,6 +40,27 @@
     {"slug": "uptimerobot", "name": "UptimeRobot", "category": "Monitoring", "pain": "slow check intervals and monitor limits on the free plan", "repos": ["louislam/uptime-kuma", "TwiN/gatus"]},
     {"slug": "google-drive", "name": "Google Drive", "category": "File storage", "pain": "storage limits and your files living on Google's servers", "repos": ["nextcloud/server", "owncloud/ocis", "haiwen/seafile"]},
     {"slug": "microsoft-office", "name": "Microsoft Office", "category": "Office suites", "pain": "a Microsoft 365 subscription just to edit documents", "repos": ["ONLYOFFICE/DesktopEditors", "LibreOffice/core"]},
-    {"slug": "grammarly", "name": "Grammarly", "category": "Writing tools", "pain": "a pricey premium plan and your text being sent to their servers", "repos": ["languagetool-org/languagetool"]}
+    {"slug": "grammarly", "name": "Grammarly", "category": "Writing tools", "pain": "a pricey premium plan and your text being sent to their servers", "repos": ["languagetool-org/languagetool"]},
+    {"slug": "github", "name": "GitHub", "category": "Code hosting", "pain": "private-repo limits, paid seats and your code on Microsoft's servers", "repos": ["go-gitea/gitea", "gogs/gogs", "gitlabhq/gitlabhq"]},
+    {"slug": "github-copilot", "name": "GitHub Copilot", "category": "AI coding", "pain": "a monthly subscription and sending your code to a third party", "repos": ["continuedev/continue", "TabbyML/tabby"]},
+    {"slug": "todoist", "name": "Todoist", "category": "To-do lists", "pain": "reminders and labels locked behind the paid plan", "repos": ["go-vikunja/vikunja", "johannesjo/super-productivity"]},
+    {"slug": "toggl", "name": "Toggl Track", "category": "Time tracking", "pain": "per-user pricing for basic reports and billable rates", "repos": ["kimai/kimai", "solidtime-io/solidtime"]},
+    {"slug": "hootsuite", "name": "Hootsuite", "category": "Social media scheduling", "pain": "expensive plans just to schedule posts", "repos": ["gitroomhq/postiz-app", "inovector/mixpost"]},
+    {"slug": "substack", "name": "Substack", "category": "Newsletters", "pain": "a 10% cut of every paid subscription", "repos": ["knadh/listmonk", "TryGhost/Ghost"]},
+    {"slug": "algolia", "name": "Algolia", "category": "Site search", "pain": "usage-based pricing that grows with every search", "repos": ["meilisearch/meilisearch", "typesense/typesense"]},
+    {"slug": "tailscale", "name": "Tailscale", "category": "Networking & VPN", "pain": "device and user limits on the free plan", "repos": ["juanfont/headscale", "netbirdio/netbird"]},
+    {"slug": "loom", "name": "Loom", "category": "Screen recording", "pain": "video length limits and a per-creator subscription", "repos": ["CapSoftware/Cap", "obsproject/obs-studio"]},
+    {"slug": "photoshop", "name": "Adobe Photoshop", "category": "Image editing", "pain": "a Creative Cloud subscription you can never stop paying", "repos": ["GNOME/gimp", "KDE/krita"]},
+    {"slug": "lightroom", "name": "Adobe Lightroom", "category": "Photo editing", "pain": "a monthly subscription for editing your own photos", "repos": ["darktable-org/darktable", "RawTherapee/RawTherapee"]},
+    {"slug": "premiere-pro", "name": "Adobe Premiere Pro", "category": "Video editing", "pain": "an expensive subscription for basic video editing", "repos": ["KDE/kdenlive", "mltframework/shotcut", "OpenShot/openshot-qt"]},
+    {"slug": "spotify", "name": "Spotify", "category": "Music streaming", "pain": "monthly fees and music you never actually own", "repos": ["navidrome/navidrome", "jellyfin/jellyfin"]},
+    {"slug": "youtube", "name": "YouTube", "category": "Video hosting", "pain": "ads, algorithm changes and demonetisation you don't control", "repos": ["Chocobozzz/PeerTube"]},
+    {"slug": "discord", "name": "Discord", "category": "Community chat", "pain": "Nitro upsells and your community living on one company's platform", "repos": ["RocketChat/Rocket.Chat", "element-hq/element-web", "mattermost/mattermost"]},
+    {"slug": "docker-desktop", "name": "Docker Desktop", "category": "Developer tools", "pain": "paid licences required for larger companies", "repos": ["containers/podman-desktop", "abiosoft/colima", "rancher-sandbox/rancher-desktop"]},
+    {"slug": "hubspot", "name": "HubSpot", "category": "Marketing automation", "pain": "prices that jump sharply as your contact list grows", "repos": ["mautic/mautic", "twentyhq/twenty"]},
+    {"slug": "hotjar", "name": "Hotjar", "category": "Session replay & heatmaps", "pain": "session limits and pricing tied to traffic", "repos": ["openreplay/openreplay", "PostHog/posthog"]},
+    {"slug": "linktree", "name": "Linktree", "category": "Link-in-bio pages", "pain": "paid plans for custom themes and analytics", "repos": ["LinkStackOrg/LinkStack", "sethcottle/littlelink"]},
+    {"slug": "deepl", "name": "DeepL", "category": "Translation", "pain": "character limits and a subscription for document translation", "repos": ["LibreTranslate/LibreTranslate"]},
+    {"slug": "raindrop", "name": "Raindrop.io", "category": "Bookmarks", "pain": "full-text search and backups locked behind the paid plan", "repos": ["linkwarden/linkwarden", "karakeep-app/karakeep"]}
   ]
 }
