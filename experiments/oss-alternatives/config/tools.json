@@ -1,0 +1,9 @@
+{
+  "_comment": "Free money calculators. Each links to the matching paid spreadsheet template on Payhip.",
+  "templates": {
+    "budget":  {"name": "Monthly Budget Planner",  "url": "https://payhip.com/b/gVMPp", "price": "A$12"},
+    "savings": {"name": "Savings Goal Tracker",    "url": "https://payhip.com/b/H1IO7", "price": "A$7.50"},
+    "debt":    {"name": "Debt Payoff Planner",     "url": "https://payhip.com/b/12pcv", "price": "A$10.50"},
+    "bundle":  {"name": "Money Planner Bundle (all 3)", "url": "https://payhip.com/b/wJY79", "price": "A$19.50"}
+  }
+}

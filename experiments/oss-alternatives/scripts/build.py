@@ -11,6 +11,8 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
+import tools
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 SITE = json.loads((ROOT / "config/site.json").read_text())
@@ -147,7 +149,8 @@ def index_page(entries):
                   f"<span>{e(p['category'])} · {n} projects</span></li>" for p, n in by_cat)
     body = f"""<h1>Stop paying for software you can run yourself</h1>
 <p class="lead">Free, open-source replacements for {len(entries)} popular paid tools, ranked automatically every day from live GitHub data.</p>
-<ul class="grid">{lis}</ul>{hosting_box()}"""
+<ul class="grid">{lis}</ul>{hosting_box()}
+<p class="card" style="padding:14px 18px">💰 New: <a href="tools/"><b>free money calculators</b></a> for budgets, savings goals and debt payoff.</p>"""
     return page(f"{SITE['site_name']}: Open-Source Alternatives to Paid Software ({YEAR})",
                 f"Find free, self-hosted, open-source alternatives to {', '.join(p['name'] for p, _ in entries[:6])} and more. Updated daily.",
                 "/", body)
@@ -168,6 +171,15 @@ def main():
         (d / "index.html").write_text(html_doc)
         entries.append((p, len(repos_for(p))))
         urls.append(f"/alternatives/{p['slug']}/")
+    (OUT / "tools").mkdir()
+    (OUT / "tools" / "index.html").write_text(page("Free Money Calculators: Budget, Savings & Debt Payoff",
+        "Free budget, savings goal and debt payoff calculators. Private, instant, no sign-up.", "/tools/", tools.index_body()))
+    urls.append("/tools/")
+    for make in tools.PAGES:
+        title, desc, slug, body, ld = make()
+        (OUT / "tools" / slug).mkdir()
+        (OUT / "tools" / slug / "index.html").write_text(page(title, desc, f"/tools/{slug}/", body, ld))
+        urls.append(f"/tools/{slug}/")
     (OUT / "index.html").write_text(index_page(entries))
     (OUT / "404.html").write_text(page("Not found", "Page not found", "/", f"<h1>Page not found</h1><p><a href='{(BASE or '') + '/'}'>Go home</a></p>"))
     if BASE:
