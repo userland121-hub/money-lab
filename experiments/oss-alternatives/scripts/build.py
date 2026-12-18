@@ -150,7 +150,7 @@ def index_page(entries):
     body = f"""<h1>Stop paying for software you can run yourself</h1>
 <p class="lead">Free, open-source replacements for {len(entries)} popular paid tools, ranked automatically every day from live GitHub data.</p>
 <ul class="grid">{lis}</ul>{hosting_box()}
-<p class="card" style="padding:14px 18px">💰 New: <a href="tools/"><b>free money calculators</b></a> for budgets, savings goals and debt payoff.</p>"""
+<p class="card" style="padding:14px 18px">💰 New: <a href="tools/"><b>free money calculators</b></a>: budget, savings, debt payoff, compound interest and loan repayments.</p>"""
     return page(f"{SITE['site_name']}: Open-Source Alternatives to Paid Software ({YEAR})",
                 f"Find free, self-hosted, open-source alternatives to {', '.join(p['name'] for p, _ in entries[:6])} and more. Updated daily.",
                 "/", body)
@@ -179,7 +179,7 @@ def main():
     urls.append("/tools/")
     for make in tools.PAGES:
         title, desc, slug, body, ld = make()
-        (OUT / "tools" / slug).mkdir()
+        (OUT / "tools" / slug).mkdir(parents=True)
         (OUT / "tools" / slug / "index.html").write_text(page(title, desc, f"/tools/{slug}/", body, ld))
         urls.append(f"/tools/{slug}/")
     (OUT / "index.html").write_text(index_page(entries))

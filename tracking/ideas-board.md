@@ -7,3 +7,4 @@
 | Sell unused stuff / flip local finds | Commerce | 20/25 | 💡 idea | [idea](../ideas/resell-local.md) |
 | AI-assisted freelance gigs | Service | 18/25 | 💡 idea | [idea](../ideas/freelance-gigs.md) |
 | Etsy spreadsheet templates (budget, savings, debt) | Digital product | n/a | 🧪 ready to list | [experiment](../experiments/etsy-templates/README.md) |
+| Money calculators + answer pages (SEO traffic to Payhip templates) | Content | n/a | 🧪 live | [code](../experiments/oss-alternatives/scripts/tools.py) |

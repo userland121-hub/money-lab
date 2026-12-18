@@ -26,7 +26,7 @@ MCP servers are configured in `.mcp.json`. If one fails to connect, say so and u
    GitHub Pages from `main` at https://userland121-hub.github.io/money-lab/ (verified in Google Search Console).
    - 61 "alternatives" pages: add products in `config/products.json` (verify repos exist with `git ls-remote`).
    - Money: Vultr referral link in `config/site.json`.
-   - Free calculators in `scripts/tools.py` (`/tools/…`) link to the Payhip templates.
+   - Free calculators + "answer pages" (credit-card payoff by balance, how to save $X) in `scripts/tools.py` (`/tools/…`), all linking to the Payhip templates. Numbers are computed at build time; check new ones against a closed-form formula.
    - Pin images for Pinterest live in `static/pins/`.
    - To publish: commit, merge into `main`, push; watch the "oss-alternatives site" workflow run.
 2. **Spreadsheet templates sold on Payhip**: `experiments/etsy-templates/` (name is historical; sold on Payhip, not Etsy).
