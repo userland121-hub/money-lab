@@ -43,3 +43,17 @@ GIT_WORKFLOW.md  how branches, commits, and releases work here
 cp templates/idea.md ideas/my-idea.md          # capture an idea
 git switch -c idea/my-idea                     # work on it on a branch (see GIT_WORKFLOW.md)
 ```
+
+## MCP servers (Claude Code)
+
+`.mcp.json` sets up these MCP servers for this project: Perplexity, Firecrawl, PostHog, Playwright and Composio.
+Before you start Claude Code, set these variables in your shell:
+
+| Variable | Where to get it |
+|---|---|
+| `PERPLEXITY_API_KEY` | perplexity.ai → Settings → API |
+| `FIRECRAWL_API_KEY` | firecrawl.dev → Dashboard → API Keys |
+| `POSTHOG_API_KEY` | PostHog → Settings → Personal API keys (MCP Server preset) |
+| `COMPOSIO_MCP_URL` | Composio dashboard → MCP → your server URL |
+
+Playwright needs no key. Run `/mcp` inside Claude Code to approve the servers and check their status.
