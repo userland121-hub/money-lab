@@ -160,9 +160,11 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "alternatives").mkdir(parents=True)
-    for f in (ROOT / "static").iterdir():  # style.css + site verification files
+    for f in (ROOT / "static").iterdir():  # style.css, site verification files, pins/ images
         if f.is_file():
             shutil.copy(f, OUT / f.name)
+        elif f.is_dir():
+            shutil.copytree(f, OUT / f.name)
     entries, urls = [], ["/"]
     for p in PRODUCTS:
         d = OUT / "alternatives" / p["slug"]
