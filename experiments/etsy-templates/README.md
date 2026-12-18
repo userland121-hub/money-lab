@@ -1,4 +1,4 @@
-# Experiment: Etsy spreadsheet templates
+# Experiment: Spreadsheet templates (sold on Payhip)
 
 **Start:** 2026-12-18 · **Budget:** ~US$1 in listing fees (plus any one-time shop setup fee Etsy charges) · ~1 h of human setup
 
@@ -25,3 +25,4 @@ If 4 listings (3 templates + a bundle) are live on Etsy, at least 1 sale will ha
 | Date | Action | Result |
 |------|--------|--------|
 | 2026-12-18 | Built 3 templates, photos and listings | Ready to list |
+| 2026-12-18 | Chose Payhip (free, no listing fees) over Etsy. All 4 products live (first: https://payhip.com/b/gVMPp); 4 Pinterest pins posted | Waiting for first sale |
