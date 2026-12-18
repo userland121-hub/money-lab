@@ -5,7 +5,7 @@
   "hosting_affiliates": [
     {"name": "DigitalOcean", "url": "", "blurb": "Simple droplets; most of these apps have 1-click images or Docker guides."},
     {"name": "Hetzner", "url": "", "blurb": "Very cheap, powerful VPS in the EU and US."},
-    {"name": "Vultr", "url": "", "blurb": "Many regions worldwide, hourly billing."},
+    {"name": "Vultr", "url": "https://www.vultr.com/?ref=9942990", "blurb": "Many regions worldwide, hourly billing."},
     {"name": "Linode (Akamai)", "url": "", "blurb": "Reliable VPS with a marketplace of one-click apps."}
   ],
   "repo_affiliates": {
