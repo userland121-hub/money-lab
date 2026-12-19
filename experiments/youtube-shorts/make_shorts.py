@@ -1,4 +1,4 @@
-"""Render vertical money-math Shorts (1080x1920, 30 fps) with PIL + ffmpeg, plus an original synth music bed."""
+"""Render vertical money-math Shorts with narration (1080x1920, 30 fps) with PIL + ffmpeg, plus an original synth music bed."""
 import math, subprocess, sys, wave, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -34,14 +34,33 @@ def frame_base(tag):
 
 def money(x): return f"${x:,.0f}"
 
+VOICE = os.environ.get("VOICE", "af_heart")      # Kokoro voice; "none" = music only
+MODEL = os.environ.get("KOKORO_DIR", "model")
+_tts = None
+def speak(text):
+    """Narration as float32 mono at 24 kHz (Kokoro, Apache-2.0, runs locally)."""
+    global _tts
+    if _tts is None:
+        from kokoro_onnx import Kokoro
+        _tts = Kokoro(f"{MODEL}/kokoro-v1.0.onnx", f"{MODEL}/voices-v1.0.bin")
+    a, sr = _tts.create(text, voice=VOICE, speed=1.08, lang="en-us")
+    return np.asarray(a, dtype=np.float32), sr
+
 def render(name, tag, scenes, footer):
-    """scenes: list of (seconds, draw(d, t, local_frac))."""
-    total = sum(s for s, _ in scenes); n = int(total * FPS)
+    """scenes: list of (min_seconds, draw(d, t, local_frac), narration). Each scene lasts at least as long as its line."""
     os.makedirs("out", exist_ok=True)
-    audio = f"out/{name}.wav"; music(audio, total, [sum(s for s, _ in scenes[:i]) for i in range(1, len(scenes))])
+    lines_audio = []
+    if VOICE != "none":
+        for sec, _, text in scenes:
+            a, sr = speak(text); lines_audio.append(a)
+        scenes = [(max(sec, len(a) / 24000 + 0.45), draw, text) for (sec, draw, text), a in zip(scenes, lines_audio)]
+    scenes = [(sec, draw) for sec, draw, _ in scenes]
+    total = sum(s for s, _ in scenes); n = int(total * FPS)
+    starts = [sum(s for s, _ in scenes[:i]) for i in range(len(scenes))]
+    audio = f"out/{name}.wav"; mix(audio, total, starts, lines_audio)
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                          "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", f"out/{name}.mp4"], stdin=subprocess.PIPE)
+                          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", f"out/{name}.mp4"], stdin=subprocess.PIPE)
     for k in range(n):
         t = k / FPS; acc = 0
         for sec, draw in scenes:
@@ -55,7 +74,16 @@ def render(name, tag, scenes, footer):
     p.stdin.close(); p.wait()
     print(name, f"{total:.1f}s", "ok" if p.returncode == 0 else "FAILED")
 
-def music(path, secs, hits):
+def mix(path, secs, starts, voice):
+    """Music bed (ducked under narration) plus each scene's line, 44.1 kHz mono."""
+    sr = 44100; bed = music(secs, starts[1:]); out = bed * (0.28 if voice else 1.0)
+    for st, a in zip(starts, voice):
+        up = np.interp(np.arange(int(len(a) * sr / 24000)) * 24000 / sr, np.arange(len(a)), a)
+        i = int((st + 0.12) * sr); j = min(len(out), i + len(up)); out[i:j] += up[: j - i] * 0.95
+    out = (out / max(1e-9, np.abs(out).max()) * 0.89 * 32767).astype(np.int16)
+    with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
+
+def music(secs, hits):
     """Original ambient pad (I-V-vi-IV in C) with a soft pulse and a chime on each scene change."""
     sr = 44100; t = np.arange(int(sr * secs)) / sr; out = np.zeros_like(t)
     chords = [[261.6, 329.6, 392.0], [196.0, 246.9, 293.7], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6]]
@@ -75,8 +103,7 @@ def music(path, secs, hits):
         m = (t >= h) & (t < h + 1.2); tt = t[m] - h
         out[m] += 0.07 * np.exp(-tt * 4) * (np.sin(2 * np.pi * 1046.5 * tt) + 0.5 * np.sin(2 * np.pi * 1568 * tt))
     fade = np.minimum(1, np.minimum(t / 0.05, (secs - t) / 0.4)); out *= fade
-    out = (out / max(1e-9, np.abs(out).max()) * 0.6 * 32767).astype(np.int16)
-    with wave.open(path, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(out.tobytes())
+    return out / max(1e-9, np.abs(out).max()) * 0.6
 
 # ---------- numbers (checked in calc.py) ----------
 def min_payoff(b, apr):
@@ -160,7 +187,22 @@ def s3_end(d, t, f):
 if __name__ == "__main__":
     note1 = "24% APR, minimum = interest + 1% (at least $25)"
     note2 = "Invested at 7% a year. Returns not guaranteed."
-    render("01-credit-card-minimum", "MONEY MATH", [(3.5, s1_hook), (5, s1_min), (5.5, s1_150), (5, s1_250), (4, s1_end)], note1)
-    render("02-five-dollars-a-day", "MONEY MATH", [(3, s2_hook), (3.5, s2_year(10)), (3.5, s2_year(20)), (3.5, s2_year(30)), (4.5, s2_end)], note2)
-    render("03-twenty-dollar-subscription", "MONEY MATH", [(3, s3_hook), (4, s3_cost(10)), (4, s3_cost(20)), (4, s3_cost(30)), (5, s3_end)], note2)
+    render("01-credit-card-minimum", "MONEY MATH", [
+        (3.5, s1_hook, "Five thousand dollars on a credit card, at twenty-four percent interest. You only pay the minimum. How long until it's gone?"),
+        (5, s1_min, "Nineteen and a half years. And almost nine thousand dollars in interest."),
+        (5.5, s1_150, "Now keep paying a hundred and fifty dollars every month, even when the minimum drops. Four point seven years, and about thirty-three hundred in interest."),
+        (5, s1_250, "Pay two hundred and fifty a month, and it's gone in just over two years. You save over seven thousand dollars."),
+        (4, s1_end, "The minimum keeps you paying for decades. Pick a fixed payment, and never lower it. So, how long does five thousand dollars take?")], note1)
+    render("02-five-dollars-a-day", "MONEY MATH", [
+        (3, s2_hook, "What if you saved five dollars a day? One coffee. One snack. Here's where it goes."),
+        (3.5, s2_year(10), "After ten years, about twenty-six thousand dollars."),
+        (3.5, s2_year(20), "After twenty years, seventy-nine thousand."),
+        (3.5, s2_year(30), "After thirty, a hundred and eighty-five thousand. You only put in about fifty-five."),
+        (4.5, s2_end, "Keep going for forty years, and it's almost four hundred thousand dollars. That's at seven percent a year, which isn't guaranteed. So, what if you saved five dollars a day?")], note2)
+    render("03-twenty-dollar-subscription", "MONEY MATH", [
+        (3, s3_hook, "That twenty dollar a month subscription isn't twenty dollars. Here's the real price."),
+        (4, s3_cost(10), "In ten years, you pay twenty-four hundred dollars. Invested instead, almost thirty-five hundred."),
+        (4, s3_cost(20), "In twenty years, forty-eight hundred. Invested, over ten thousand."),
+        (4, s3_cost(30), "In thirty years, seventy-two hundred. Invested, over twenty-four thousand."),
+        (5, s3_end, "Three forgotten subscriptions is sixty dollars a month. Invested for thirty years, that's seventy-three thousand dollars. Check your statement today. So, is it really twenty dollars?")], note2)
     print("check:", mm, round(mi), f150, round(i150), f250, round(i250), round(fv(pm, 40)), round(fv(60, 30)))

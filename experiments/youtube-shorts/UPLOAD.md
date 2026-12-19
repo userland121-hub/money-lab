@@ -1,8 +1,13 @@
 # Money Math Shorts: upload kit
 
-Three vertical Shorts (1080x1920, 18–23 s, with original background music) in `videos/`.
+Three vertical Shorts (1080x1920, 27–36 s) in `videos/`, with a spoken voiceover and original background music.
 `make_shorts.py` rebuilds them; every number is computed in the script (credit-card loop checked
 against the closed-form payoff formula).
+
+Voice: Kokoro text-to-speech (Apache-2.0 licence, free for commercial use, runs offline), voice `af_heart`.
+To rebuild: `pip install kokoro-onnx==0.4.9 soundfile pillow numpy`, download `kokoro-v1.0.onnx` and
+`voices-v1.0.bin` from github.com/thewh1teagle/kokoro-onnx releases (model-files-v1.0) into `model/`,
+then `python make_shorts.py`. Other voices: `VOICE=am_michael python make_shorts.py`; music only: `VOICE=none`.
 
 Note: links in a Short's description are **not clickable** for most viewers. So put the links in your
 channel profile (step 2) and say "link in my profile" in the description. Copy-paste below.
@@ -19,7 +24,8 @@ channel profile (step 2) and say "link in my profile" in the description. Copy-p
 
 ## Each video
 Upload on your phone (YouTube app → **+** → **Upload a video**) or at studio.youtube.com.
-Choose **Not made for kids**. Under "Altered or synthetic content" choose **No** (these are charts and text, not realistic AI footage).
+Choose **Not made for kids**. Under "Altered or synthetic content" choose **No**: that question is about realistic fake people, places or events.
+These are charts with a computer narrator that doesn't imitate any real person.
 Set them to publish on different days (one every 1–2 days) with **Schedule**.
 
 ### 1. `01-credit-card-minimum.mp4`
