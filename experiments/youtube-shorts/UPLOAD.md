@@ -123,9 +123,40 @@ Which one broke your brain?
 Same title and description as #6. Built with `motion.py` (moving background, pop-in text, word-by-word captions,
 progress bar, whooshes) via `facts_animated.py`.
 
-### 8. `08-facts-host.mp4` (same facts video with the cartoon host "Max")
+### 8. `08-facts-host.mp4` (same facts video with the cartoon host "Max", male voice)
 Same title and description as #6. Pick ONE of #6 / #7 / #8 to upload (or post #7 and #8 a week apart to compare).
 Built with `python facts_animated.py --host`; the host is drawn in `host.py` (original character, lip-synced to the voice).
+
+## FPV drone channel samples (male voice "am_michael"; Max hosts #10)
+Best on a separate channel (e.g. "FPV in 30 Seconds"), not the money channel: YouTube shows a channel's videos to
+people who liked its other videos, so mixing topics hurts both.
+
+### 9. `09-fpv-controls.mp4`
+**Title:** How FPV drone controls work (in 30 seconds) #shorts
+**Description:**
+```
+Mode 2 controller (the most common layout):
+• Left stick up/down: throttle (more lift)
+• Left stick sideways: yaw (spin flat)
+• Right stick forward/back: pitch (tip and fly forward/back)
+• Right stick sideways: roll (tilt left/right)
+Most FPV pilots fly acro mode: no auto-level, the drone holds the angle you leave it at. Learn in a simulator first.
+#fpv #fpvdrone #drone #dronetips
+```
+
+### 10. `10-fpv-5-tips.mp4`
+**Title:** 5 FPV tips before your first flight #shorts
+**Description:**
+```
+1. Learn in a simulator: crashes cost $0
+2. Props off when working on your drone indoors
+3. Store LiPo batteries at storage charge (~3.8 V per cell) and never charge unattended
+4. US: every recreational pilot takes the free FAA TRUST test; drones over 250 g must be registered
+5. Flying with goggles? A visual observer must keep the drone in sight with their own eyes
+
+US rules for recreational flying. Check faa.gov before you fly.
+#fpv #fpvdrone #dronetips #beginner
+```
 
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in

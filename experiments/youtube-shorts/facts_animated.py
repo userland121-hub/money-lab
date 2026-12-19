@@ -95,6 +95,9 @@ def end(im, t, f):
 
 import sys
 HOST = "--host" in sys.argv
+if HOST:
+    import os, make_shorts as ms
+    ms.VOICE = os.environ.get("VOICE", "am_michael")  # Max has a male voice
 
 if __name__ == "__main__":
     mo.render("08-facts-host" if HOST else "07-facts-animated", [
