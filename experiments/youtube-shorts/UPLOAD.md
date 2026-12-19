@@ -119,6 +119,10 @@ Which one broke your brain?
 #facts #math #mindblown #didyouknow
 ```
 
+### 7. `07-facts-animated.mp4` (animated version of #6: upload this one instead of #6)
+Same title and description as #6. Built with `motion.py` (moving background, pop-in text, word-by-word captions,
+progress bar, whooshes) via `facts_animated.py`.
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.
