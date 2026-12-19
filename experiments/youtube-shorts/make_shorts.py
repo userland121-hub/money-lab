@@ -66,7 +66,7 @@ def render(name, tag, scenes, footer):
         for sec, draw in scenes:
             if t < acc + sec or (sec, draw) == scenes[-1]:
                 im, d = frame_base(tag); draw(d, t - acc, (t - acc) / sec)
-                center(d, 1500, footer, font("SemiBold", 34), GREY)
+                for k, ln in enumerate(footer.split("\n")): center(d, 1500 + 46 * k, ln, font("SemiBold", 34), GREY)
                 break
             acc += sec
         p.stdin.write(im.tobytes())

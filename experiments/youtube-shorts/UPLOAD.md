@@ -76,6 +76,23 @@ Free budget calculator + budget planner: link in my profile.
 #budgeting #subscriptions #moneytips #personalfinance
 ```
 
+### 4. `04-news-fed-rate-hike.mp4` (news: post this one FIRST, news goes stale fast)
+**Title:** The Fed just raised rates again. Here's what it costs you #shorts
+**Description:**
+```
+On Dec 9, 2026 the Federal Reserve raised its key rate by 0.25% to 4.00–4.25%, its 2nd hike this year.
+Officials expect two more hikes in 2027.
+
+What it means for you:
+• Most credit cards have variable rates that follow the Fed: +$2.50 a year per $1,000 you owe, per hike
+• $5,000 balance, 2 hikes done + 2 expected: about $50 a year more than last summer
+• Savings accounts usually pay more after a hike, so check your rate
+
+Sources: Federal Reserve, Bloomberg, Al Jazeera. Not financial advice.
+Free debt payoff calculator: link in my profile.
+#federalreserve #interestrates #creditcard #moneynews
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.
