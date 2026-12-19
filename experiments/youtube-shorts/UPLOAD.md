@@ -93,6 +93,32 @@ Free debt payoff calculator: link in my profile.
 #federalreserve #interestrates #creditcard #moneynews
 ```
 
+### 5. `05-story-janitor-millionaire.mp4` (true story)
+**Title:** The janitor who secretly had $8 million #shorts
+**Description:**
+```
+Ronald Read pumped gas for about 25 years and was a janitor at J.C. Penney for 17 more.
+When he died in 2014 at 92, his estate was worth almost $8 million, mostly in stocks he bought and held for decades.
+He left $4.8 million to Brattleboro Memorial Hospital and $1.2 million to Brooks Memorial Library in Vermont.
+
+Sources: NBC News, CNBC, Boston Globe, Time.
+See what small amounts grow into: free calculator, link in my profile.
+#truestory #investing #money #inspiration
+```
+
+### 6. `06-facts-sound-fake.mp4` (facts)
+**Title:** 4 facts that sound fake (but it's just math) #shorts
+**Description:**
+```
+1. Fold a 0.1 mm sheet of paper 42 times: 439,805 km thick, past the Moon (384,400 km away on average)
+2. 1 million seconds = 11.6 days. 1 billion seconds = 31.7 years
+3. 23 people in a room: 50.7% chance two share a birthday
+4. There are about 8 × 10^67 ways to order a deck of 52 cards, more than the atoms on Earth
+
+Which one broke your brain?
+#facts #math #mindblown #didyouknow
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.
