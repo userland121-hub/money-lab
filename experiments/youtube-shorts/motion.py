@@ -69,13 +69,16 @@ def word_times(text, start, dur):
     return out
 
 CAP = font("Black", 66)
-def captions(im, t, timing, y=1390):
+def captions(im, t, timing, y=1390, cx=W / 2, per=3, maxw=W - 60):
     if not timing: return
     idx = next((i for i, (_, a, b) in enumerate(timing) if a <= t < b), None)
     if idx is None: return
-    c0 = idx - idx % 3; chunk = timing[c0:c0 + 3]
+    c0 = idx - idx % per; chunk = timing[c0:c0 + per]
     layers = [text_layer(wd.upper(), CAP, (255, 214, 64) if i + c0 == idx else (255, 255, 255), stroke=7) for i, (wd, _, _) in enumerate(chunk)]
-    total = sum(L.width for L in layers) + 14 * (len(layers) - 1); x = (W - total) / 2
+    total = sum(L.width for L in layers) + 14 * (len(layers) - 1)
+    if total > maxw:                                     # too wide: show only the current word
+        layers = [layers[idx - c0]]; c0 = idx; total = layers[0].width
+    x = cx - total / 2
     for i, L in enumerate(layers):
         s = 1.12 if i + c0 == idx else 1.0
         paste_center(im, L, x + L.width / 2, y, s); x += L.width + 14
@@ -91,13 +94,16 @@ def whooshes(secs, starts, sr=44100):
         j = min(len(out), i + n); out[i:j] += (sm * env)[: j - i] * 0.5
     return out
 
-def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61)):
+def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures=None):
     """scenes: (min_seconds, draw(im, t, f), narration). draw gets an RGBA frame and scene-local time."""
     os.makedirs("out", exist_ok=True)
     voice = [ms.speak(text)[0] for _, _, text in scenes]
     durs = [max(sec, len(a) / 24000 + 0.45) for (sec, _, _), a in zip(scenes, voice)]
     starts = [sum(durs[:i]) for i in range(len(durs))]; total = sum(durs)
     timing = [word_times(text, 0.12, len(a) / 24000) for (_, _, text), a in zip(scenes, voice)]
+    if gestures:                                          # cartoon host: per-frame mouth from each line's loudness
+        import host
+        mouths = [host.envelope(a) for a in voice]
     # audio: music bed + voice (via make_shorts.mix) + whooshes
     tmp = f"out/{name}.tmp.wav"; ms.mix(tmp, total, starts, voice)
     with wave.open(tmp) as w: base = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
@@ -114,11 +120,21 @@ def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61)):
     for k in range(int(total * FPS)):
         t = k / FPS; i = max(j for j in range(len(starts)) if starts[j] <= t); lt = t - starts[i]
         im = background(bg, t)
-        scenes[i][1](im, lt, lt / durs[i])
-        captions(im, lt, timing[i])
+        if gestures:
+            layer = Image.new("RGBA", (W, H)); scenes[i][1](layer, lt, lt / durs[i])
+            k = 0.72; small = layer.resize((int(W * k), int(H * k)), Image.BILINEAR)
+            im.alpha_composite(small, (int(540 - 540 * k), int(300 - 300 * k)))
+            fi = int((lt - 0.12) * FPS); m = mouths[i][fi] if 0 <= fi < len(mouths[i]) else 0.0
+            hostim = host.draw(t, float(m), gestures[i]); hs = 0.78
+            hostim = hostim.resize((int(hostim.width * hs), int(hostim.height * hs)), Image.BILINEAR)
+            im.alpha_composite(hostim, (0, 1500 - hostim.height))
+            captions(im, lt, timing[i], y=1150, cx=730, per=2, maxw=600)
+        else:
+            scenes[i][1](im, lt, lt / durs[i])
+            captions(im, lt, timing[i])
         paste_center(im, tagL, W / 2, 250)
         for q, ln in enumerate(footer.split("\n")):
-            L = text_layer(ln, foot, (200, 205, 215)); paste_center(im, L, W / 2, 1520 + 42 * q, alpha=0.8)
+            L = text_layer(ln, foot, (200, 205, 215)); paste_center(im, L, W / 2, (1560 if gestures else 1520) + 42 * q, alpha=0.8)
         z = 1 + 0.035 * clamp(lt / durs[i])                                                 # slow zoom per scene
         fr = im.convert("RGB")
         if z > 1.001:

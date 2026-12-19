@@ -123,6 +123,10 @@ Which one broke your brain?
 Same title and description as #6. Built with `motion.py` (moving background, pop-in text, word-by-word captions,
 progress bar, whooshes) via `facts_animated.py`.
 
+### 8. `08-facts-host.mp4` (same facts video with the cartoon host "Max")
+Same title and description as #6. Pick ONE of #6 / #7 / #8 to upload (or post #7 and #8 a week apart to compare).
+Built with `python facts_animated.py --host`; the host is drawn in `host.py` (original character, lip-synced to the voice).
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

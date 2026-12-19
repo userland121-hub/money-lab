@@ -93,13 +93,17 @@ def end(im, t, f):
     pop(im, t, 0.0, 700, "WHICH ONE", T2, WHITE); pop(im, t, 0.3, 820, "BROKE YOUR", T2, WHITE)
     pop(im, t, 0.6, 950, "BRAIN?", font("Black", 150), GOLD)
 
+import sys
+HOST = "--host" in sys.argv
+
 if __name__ == "__main__":
-    mo.render("07-facts-animated", [
+    mo.render("08-facts-host" if HOST else "07-facts-animated", [
         (3.5, hook, "Four facts that sound fake, but they're just math. Number four is the craziest."),
         (5.5, paper, "If you could fold a piece of paper forty-two times, it would reach past the Moon."),
         (4.5, seconds, "A million seconds is eleven and a half days. A billion seconds? Almost thirty-two years."),
         (4.5, bday, "Put twenty-three people in a room, and it's more likely than not that two share a birthday."),
         (5.5, cards, "Shuffle a deck of cards. That exact order has probably never existed, because there are more ways to order fifty-two cards than atoms on Earth."),
         (3, end, "Which one broke your brain? Follow for more.")],
-        ((16, 18, 42), (70, 24, 90)), "FACTS", "Paper 0.1 mm thick. Moon: average distance.")
+        ((16, 18, 42), (70, 24, 90)), "FACTS", "Paper 0.1 mm thick. Moon: average distance.",
+        gestures=["wave", "point", "point", "point", "point", "wave"] if HOST else None)
     print("check:", f"{0.1e-3 * 2 ** 42 / 1000:,.0f} km", f"{BDAY:.4f}", "fold27", 0.1e-3 * 2 ** 27, "fold30", 0.1e-3 * 2 ** 30)
