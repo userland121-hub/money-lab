@@ -24,3 +24,4 @@ dist/
 build/
 experiments/*/public/
 experiments/youtube-shorts/model/
+experiments/youtube-shorts/out/

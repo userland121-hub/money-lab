@@ -1,0 +1,14 @@
+# Topics already made (check before picking a new one; add a line after each video)
+
+| # | Date | Channel | Format | Topic | Script |
+|---|------|---------|--------|-------|--------|
+| 01 | 2026-12-19 | money | money math | $5,000 credit card, minimum payments | make_shorts.py |
+| 02 | 2026-12-19 | money | money math | $5 a day invested | make_shorts.py |
+| 03 | 2026-12-19 | money | money math | $20/month subscription | make_shorts.py |
+| 04 | 2026-12-19 | money | news | Fed rate hike Dec 9 2026 | news_fed_dec2026.py |
+| 05 | 2026-12-19 | money | true story | Ronald Read, janitor with $8M | story_and_facts.py |
+| 06 | 2026-12-19 | money | facts | 4 facts that sound fake (plain) | story_and_facts.py |
+| 07 | 2026-12-19 | money | facts | 4 facts that sound fake (animated) | facts_animated.py |
+| 08 | 2026-12-19 | money | facts + host | 4 facts that sound fake (Max) | facts_animated.py --host |
+| 09 | 2026-12-19 | fpv | explainer | FPV controls (throttle/yaw/pitch/roll, acro) | fpv.py controls |
+| 10 | 2026-12-19 | fpv | tips + host | 5 beginner tips (sim, props, LiPo, TRUST/250 g, spotter) | fpv.py tips |
