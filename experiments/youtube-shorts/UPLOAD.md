@@ -1,4 +1,7 @@
-# Money Math Shorts: upload kit
+# Shorts upload kit
+
+Channels: **FUN FACTS** (Claude uploads via Claude in Chrome) · **FPV** (owner uploads manually).
+Fun facts channel so far: #08 (or #07). FPV channel: #09, #10.
 
 Three vertical Shorts (1080x1920, 27–36 s) in `videos/`, with a spoken voiceover and original background music.
 `make_shorts.py` rebuilds them; every number is computed in the script (credit-card loop checked

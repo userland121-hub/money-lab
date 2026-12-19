@@ -3,11 +3,13 @@
 The owner is not technical. They upload the finished video themselves; you make it, check it, save it and send it.
 
 ## Schedule: one video per run
-- **Monday run → money channel.** Pick the strongest of: (a) money NEWS from the last 7 days that affects ordinary
-  people (rates, prices, taxes, layoffs, card rules), (b) a TRUE money STORY, (c) money FACTS / money math.
-  Prefer news only when there is a big, fresh story; otherwise story or facts.
-- **Thursday run → FPV drone channel.** A beginner tip, explainer or "X things" list (gear, flying skills, safety,
-  rules, simulators, batteries, maintenance). Max (the cartoon host) presents.
+- **Monday run → FUN FACTS channel** (Claude uploads these for the owner via Claude in Chrome on their computer).
+  Mind-blowing facts ("X facts that sound fake"), surprising true stories, "what would happen if" explainers.
+  Money facts/stories are welcome when they are genuinely fun. Max (the cartoon host) presents; male voice.
+  Like `facts_animated.py --host`: a drawn animation for every fact.
+- **Thursday run → FPV drone channel** (the owner uploads these manually). A beginner tip, explainer or "X things"
+  list (gear, flying skills, safety, rules, simulators, batteries, maintenance). Max presents.
+- In `UPLOAD.md`, start each new section's heading with the channel: `[FUN FACTS]` or `[FPV]`.
 - Check `TOPICS.md` first and never repeat a topic.
 
 ## Accuracy rules (never break these)
