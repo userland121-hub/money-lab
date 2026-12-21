@@ -54,10 +54,12 @@ def paste_center(im, layer, cx, cy, scale=1.0, alpha=1.0, angle=0):
         a = L.getchannel("A").point(lambda v: int(v * alpha)); L = L.copy(); L.putalpha(a)
     im.alpha_composite(L, (int(cx - L.width / 2), int(cy - L.height / 2)))
 
+_SCENE_T0 = 0.0; POP_TIMES = set()                    # filled while rendering -> pop sound effects
 def pop(im, t, start, y, text, f, color, x=W / 2, stroke=0):
     """Text that springs in at `start` seconds (scene-local), centred at (x, y)."""
     p = (t - start) / 0.35
     if p <= 0: return
+    POP_TIMES.add(round(_SCENE_T0 + max(0.0, start), 3))
     paste_center(im, text_layer(text, f, color, stroke), x, y, out_back(p), clamp(p * 2.5))
 
 # ---------- captions ----------
@@ -79,8 +81,9 @@ def captions(im, t, timing, y=1390, cx=W / 2, per=3, maxw=W - 60):
     if total > maxw:                                     # too wide: show only the current word
         layers = [layers[idx - c0]]; c0 = idx; total = layers[0].width
     x = cx - total / 2
+    a0 = timing[idx][1]
     for i, L in enumerate(layers):
-        s = 1.12 if i + c0 == idx else 1.0
+        s = (1.12 + 0.22 * (1 - clamp((t - a0) / 0.14))) if i + c0 == idx else 1.0     # current word bounces in
         paste_center(im, L, x + L.width / 2, y, s); x += L.width + 14
 
 # ---------- render ----------
@@ -94,6 +97,17 @@ def whooshes(secs, starts, sr=44100):
         j = min(len(out), i + n); out[i:j] += (sm * env)[: j - i] * 0.5
     return out
 
+def pops(secs, times, sr=44100):
+    """Short bubbly 'pop' for each element that appears."""
+    out = np.zeros(int(sr * secs)); n = int(0.09 * sr); tt = np.arange(n) / sr
+    f = 950 * np.exp(-tt * 18) + 250; ph = 2 * np.pi * np.cumsum(f) / sr
+    snd = np.sin(ph) * np.exp(-tt * 45)
+    for s0 in sorted(times):
+        i = int(s0 * sr)
+        if i >= len(out): continue
+        j = min(len(out), i + n); out[i:j] += snd[: j - i]
+    return out
+
 def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures=None):
     """scenes: (min_seconds, draw(im, t, f), narration). draw gets an RGBA frame and scene-local time."""
     os.makedirs("out", exist_ok=True)
@@ -104,21 +118,13 @@ def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures
     if gestures:                                          # cartoon host: per-frame mouth from each line's loudness
         import host
         mouths = [host.envelope(a) for a in voice]
-    # audio: music bed + voice (via make_shorts.mix) + whooshes
-    tmp = f"out/{name}.tmp.wav"; ms.mix(tmp, total, starts, voice)
-    with wave.open(tmp) as w: base = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
-    wh = whooshes(total, starts[1:]); n = min(len(base), len(wh)); mixed = base[:n] + wh[:n] * 0.35
-    mixed = (mixed / np.abs(mixed).max() * 0.89 * 32767).astype(np.int16)
-    audio = f"out/{name}.wav"
-    with wave.open(audio, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(mixed.tobytes())
-    os.remove(tmp)
     bg = make_bg(*bg_colors); tagL = text_layer(tag, font("Black", 40), accent); foot = font("SemiBold", 32)
+    global _SCENE_T0; POP_TIMES.clear(); silent = f"out/{name}.silent.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-                          "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                          "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k",
-                          "-shortest", "-movflags", "+faststart", f"out/{name}.mp4"], stdin=subprocess.PIPE)
+                          "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", silent],
+                         stdin=subprocess.PIPE)
     for k in range(int(total * FPS)):
-        t = k / FPS; i = max(j for j in range(len(starts)) if starts[j] <= t); lt = t - starts[i]
+        t = k / FPS; i = max(j for j in range(len(starts)) if starts[j] <= t); lt = t - starts[i]; _SCENE_T0 = starts[i]
         im = background(bg, t)
         if gestures:
             layer = Image.new("RGBA", (W, H)); scenes[i][1](layer, lt, lt / durs[i])
@@ -136,10 +142,25 @@ def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures
         for q, ln in enumerate(footer.split("\n")):
             L = text_layer(ln, foot, (200, 205, 215)); paste_center(im, L, W / 2, (1560 if gestures else 1520) + 42 * q, alpha=0.8)
         z = 1 + 0.035 * clamp(lt / durs[i])                                                 # slow zoom per scene
+        if i > 0: z += 0.07 * (1 - out_cubic(lt / 0.25))                                    # zoom "punch" on each cut
         fr = im.convert("RGB")
         if z > 1.001:
             cw, ch = W / z, H / z; fr = fr.crop(((W - cw) / 2, (H - ch) / 2, (W + cw) / 2, (H + ch) / 2)).resize((W, H), Image.BILINEAR)
+        if i > 0 and lt < 0.15:                                                             # quick white flash on each cut
+            fr = Image.blend(fr, Image.new("RGB", (W, H), (255, 255, 255)), 0.45 * (1 - lt / 0.15))
         ImageDraw.Draw(fr).rectangle([0, 0, W * t / total, 14], fill=accent)            # progress bar
         p.stdin.write(fr.tobytes())
     p.stdin.close(); p.wait()
-    print(name, f"{total:.1f}s", "ok" if p.returncode == 0 else "FAILED")
+    # audio: music bed + voice (via make_shorts.mix) + whooshes
+    tmp = f"out/{name}.tmp.wav"; ms.mix(tmp, total, starts, voice)
+    with wave.open(tmp) as w: base = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32767
+    wh = whooshes(total, starts[1:]); n = min(len(base), len(wh)); pp = pops(total, POP_TIMES); n = min(n, len(pp)); mixed = base[:n] + wh[:n] * 0.35 + pp[:n] * 0.22
+    mixed = (mixed / np.abs(mixed).max() * 0.89 * 32767).astype(np.int16)
+    audio = f"out/{name}.wav"
+    with wave.open(audio, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(44100); w.writeframes(mixed.tobytes())
+    os.remove(tmp)
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", silent, "-i", audio, "-c:v", "copy",
+                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "160k",
+                        "-shortest", "-movflags", "+faststart", f"out/{name}.mp4"])
+    os.remove(silent)
+    print(name, f"{total:.1f}s", "ok" if p.returncode == 0 and r.returncode == 0 else "FAILED")
