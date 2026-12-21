@@ -2,14 +2,14 @@
 
 The owner is not technical. They upload the finished video themselves; you make it, check it, save it and send it.
 
-## Schedule: one video per run
-- **Monday run → FUN FACTS channel** (Claude uploads these for the owner via Claude in Chrome on their computer).
-  Mind-blowing facts ("X facts that sound fake"), surprising true stories, "what would happen if" explainers.
-  Money facts/stories are welcome when they are genuinely fun. Max (the cartoon host) presents; male voice.
-  Like `facts_animated.py --host`: a drawn animation for every fact.
-- **Thursday run → FPV drone channel** (the owner uploads these manually). A beginner tip, explainer or "X things"
-  list (gear, flying skills, safety, rules, simulators, batteries, maintenance). Max presents.
-- In `UPLOAD.md`, start each new section's heading with the channel: `[FUN FACTS]` or `[FPV]`.
+## Schedule: one FUN FACTS video every day
+- Channel: FUN FACTS only (the FPV channel is retired; the owner may post FPV videos themselves).
+  Claude uploads these for the owner via Claude in Chrome on their computer.
+- Mind-blowing facts ("4 ___ facts that sound fake": space, body, animals, history, numbers, money),
+  surprising true stories, "what would happen if" explainers. Vary the subject day to day.
+- Max (the cartoon host) presents; male voice `am_michael`. A drawn animation for every fact.
+  Best model: `11_space_facts.py`.
+- In `UPLOAD.md`, start each new section's heading with `[FUN FACTS]`.
 - Check `TOPICS.md` first and never repeat a topic.
 
 ## Accuracy rules (never break these)

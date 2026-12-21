@@ -161,6 +161,20 @@ US rules for recreational flying. Check faa.gov before you fly.
 #fpv #fpvdrone #dronetips #beginner
 ```
 
+### [FUN FACTS] 11. `11-space-facts.mp4`
+**Title:** 4 space facts that sound fake 🤯 #shorts
+**Description:**
+```
+1. Venus spins so slowly that one spin (243 Earth days) takes longer than one trip around the Sun (225 days)
+2. Saturn is less dense than water (0.69 g/cm³), so in a big enough bathtub it would float
+3. Sunlight takes about 8 minutes 19 seconds to reach Earth: you always see the Sun as it was 8 minutes ago
+4. About 1.3 million Earths could fit inside the Sun
+
+Figures: NASA planetary fact sheets.
+Which one broke your brain? New fact every day.
+#space #facts #science #didyouknow
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

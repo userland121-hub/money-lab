@@ -12,3 +12,4 @@
 | 08 | 2026-12-19 | money | facts + host | 4 facts that sound fake (Max) | facts_animated.py --host |
 | 09 | 2026-12-19 | fpv | explainer | FPV controls (throttle/yaw/pitch/roll, acro) | fpv.py controls |
 | 10 | 2026-12-19 | fpv | tips + host | 5 beginner tips (sim, props, LiPo, TRUST/250 g, spotter) | fpv.py tips |
+| 11 | 2026-12-21 | fun facts | facts + host | 4 space facts (Venus spin vs orbit, Saturn floats, sunlight 8:19, 1.3M Earths in Sun) | 11_space_facts.py |
