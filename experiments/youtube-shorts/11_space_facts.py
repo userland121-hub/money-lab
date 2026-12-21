@@ -77,18 +77,28 @@ def earths(im, t, f):
     paste_center(im, text_layer(f"{EARTHS * p:,.0f}", font("Black", 96), WHITE, stroke=6), cx, cy)
     pop(im, t, 3.1, 1200, "Earths fit inside the Sun", T3, GOLD)
 
+def hook_earths(im, t, f):
+    """Hook: the most striking visual from frame one (no title card)."""
+    d = ImageDraw.Draw(im); cx, cy, R = W / 2, 810, 330
+    disc(d, cx, cy, R * out_back(t / 0.25), SUN)
+    p = clamp(t / 2.2) ** 1.3; n = int(len(DOTS) * p)
+    for u, v in DOTS[:n]:
+        r = R * 0.95 * math.sqrt(u); a = 2 * math.pi * v
+        disc(d, cx + math.cos(a) * r, cy + math.sin(a) * r, 4, EARTH)
+    paste_center(im, text_layer(f"{EARTHS * p:,.0f}", font("Black", 100), WHITE, stroke=7), cx, cy)
+    pop(im, t, 0.0, 400, "EARTHS INSIDE THE SUN", font("Black", 70), GOLD)
+
 def end(im, t, f):
     pop(im, t, 0.0, 640, "WHICH ONE", T2, WHITE); pop(im, t, 0.3, 760, "BROKE YOUR", T2, WHITE)
     pop(im, t, 0.6, 900, "BRAIN?", font("Black", 150), GOLD); pop(im, t, 1.2, 1060, "new fact every day", T3, GREY)
 
 if __name__ == "__main__":
     mo.render("11-space-facts", [
-        (3.5, hook, "Four space facts that sound fake. Number four is huge."),
-        (5, venus, "Venus spins so slowly, it goes all the way around the Sun before it turns around once. Two hundred and forty-three days to spin. Two hundred and twenty-five to orbit."),
-        (4.5, saturn, "Saturn is less dense than water. In a bathtub big enough, it would float."),
-        (5, light, "Sunlight takes about eight minutes and twenty seconds to reach us. So you always see the Sun as it was, eight minutes ago."),
-        (5, earths, "And the Sun is so big, about one point three million Earths could fit inside it."),
-        (3, end, "Which one broke your brain? Follow for a new fact every day.")],
+        (3, hook_earths, "One point three million Earths could fit inside the Sun. And that's not even the weirdest one."),
+        (5, venus, "Venus spins so slowly, it goes all the way around the Sun before it turns around once."),
+        (4, saturn, "Saturn is less dense than water. In a bathtub big enough, it would float."),
+        (4.5, light, "And sunlight takes over eight minutes to reach us. So you always see the Sun as it was in the past."),
+        (2.5, end, "Which one broke your brain?")],
         ((8, 10, 30), (40, 20, 70)), "SPACE FACTS", "Figures: NASA planetary fact sheets.",
-        gestures=["wave", "point", "point", "point", "point", "wave"])
+        gestures=["point", "point", "point", "point", "wave"])
     print("check:", round(VENUS_SPIN, 1), VENUS_ORBIT, divmod(round(LIGHT_S), 60), f"{EARTHS:,.0f}", SATURN_RHO)

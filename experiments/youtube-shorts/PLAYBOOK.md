@@ -12,6 +12,16 @@ The owner is not technical. They upload the finished video themselves; you make 
 - In `UPLOAD.md`, start each new section's heading with `[FUN FACTS]`.
 - Check `TOPICS.md` first and never repeat a topic.
 
+## What the numbers taught us (update as data comes in)
+- #08 "4 facts that sound fake" (first upload, ~11 h): 649 views, 95% from the Shorts feed, **49.5% stayed to watch**,
+  9 likes. The title-card opening lost half the viewers in the first second or two.
+- So, for every video:
+  - **No title card.** Frame 1 shows the single most shocking visual and the voice states the most shocking fact
+    immediately (e.g. the Sun filling with Earths + "1.3 million Earths fit inside the Sun").
+  - Then 2–3 more facts, fast. **Target 22–30 seconds.**
+  - Pick topics that are visual and surprising (animals, human body, "what would happen if", space, weird history).
+  - Goal: "stayed to watch" above 60%.
+
 ## Accuracy rules (never break these)
 - Every fact must be confirmed by at least 2 independent sources, or computed in the script (then check it a second
   way, e.g. a closed-form formula). Drop any detail only one source gives.
