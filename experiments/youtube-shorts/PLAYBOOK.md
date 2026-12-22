@@ -21,6 +21,12 @@ The owner is not technical. They upload the finished video themselves; you make 
   - Then 2–3 more facts, fast. **Target 22–30 seconds.**
   - Pick topics that are visual and surprising (animals, human body, "what would happen if", space, weird history).
   - Goal: "stayed to watch" above 60%.
+- #11 space facts, uploaded in the OLD layout (title card first, 38 s), ~2 h: 283 views, **37.8% stayed**, +1 sub.
+  Worse than #08: confirms the title-card opening and longer length cost viewers.
+- From #12 on, the hook scene is full screen with no Max (gesture `None`), so the shocking picture is big in frame 1.
+- What big facts channels do (research 2026-12-22): the hook lands in the first ~2 seconds; on-screen text
+  matters because many people scroll on mute; short punchy hooks; a curiosity gap ("and that's not even the
+  weirdest one"). Copy formats, never other channels' videos, art or wording.
 
 ## Accuracy rules (never break these)
 - Every fact must be confirmed by at least 2 independent sources, or computed in the script (then check it a second

@@ -175,6 +175,20 @@ Which one broke your brain? New fact every day.
 #space #facts #science #didyouknow
 ```
 
+### [FUN FACTS] 12. `12-animal-facts.mp4`
+**Title:** Wombats poop CUBES 🤯 4 animal facts #shorts
+**Description:**
+```
+1. Wombats poop cubes. The cube shape forms inside their gut (Georgia Tech study, 2021)
+2. An octopus has three hearts and blue blood (its blood uses copper, not iron)
+3. Sea otters hold hands while they sleep so they don't drift apart
+4. Flamingos are born grey and turn pink from the shrimp and algae they eat
+
+Sources: National Geographic, PBS, Smithsonian, Live Science.
+Which one broke your brain? New fact every day.
+#animals #facts #nature #didyouknow
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

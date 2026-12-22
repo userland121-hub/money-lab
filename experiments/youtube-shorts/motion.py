@@ -126,7 +126,7 @@ def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures
     for k in range(int(total * FPS)):
         t = k / FPS; i = max(j for j in range(len(starts)) if starts[j] <= t); lt = t - starts[i]; _SCENE_T0 = starts[i]
         im = background(bg, t)
-        if gestures:
+        if gestures and gestures[i]:                       # gesture None = full-screen scene without the host
             layer = Image.new("RGBA", (W, H)); scenes[i][1](layer, lt, lt / durs[i])
             k = 0.72; small = layer.resize((int(W * k), int(H * k)), Image.BILINEAR)
             im.alpha_composite(small, (int(540 - 540 * k), int(300 - 300 * k)))
