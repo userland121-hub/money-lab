@@ -3,6 +3,9 @@
 The owner is not technical. They upload the finished video themselves; you make it, check it, save it and send it.
 
 ## Schedule: one FUN FACTS video every day
+Read `CHANNEL_NOTES.md` first: channel name, playlists, what is already scheduled and upload-form quirks.
+In each new UPLOAD.md section add a **Playlist:** line (Animal / Space / Math Facts That Sound Fake).
+Early data: the math-style "sounds fake" Short (#08) beats space (#11); mix math in with animals.
 - Channel: FUN FACTS only (the FPV channel is retired; the owner may post FPV videos themselves).
   Claude uploads these for the owner via Claude in Chrome on their computer.
 - Mind-blowing facts ("4 ___ facts that sound fake": space, body, animals, history, numbers, money),

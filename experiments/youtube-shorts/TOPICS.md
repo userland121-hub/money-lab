@@ -15,3 +15,4 @@
 | 11 | 2026-12-21 | fun facts | facts + host | 4 space facts (Venus spin vs orbit, Saturn floats, sunlight 8:19, 1.3M Earths in Sun) | 11_space_facts.py |
 | 12 | 2026-12-22 | fun facts | facts + host | 4 animal facts (wombat cube poop, octopus 3 hearts/blue blood, otters hold hands, flamingos born grey) | 12_animal_facts.py |
 | 13 | 2026-12-22 | fun facts | single animal + host | superb lyrebird (chainsaw copying in zoo birds, 80% mimicry, mound dance) | 13_lyrebird.py |
+| 14 | 2026-12-22 | fun facts | facts + host | 4 animal defences (bombardier beetle/toad, horned lizard blood, hagfish slime, sea cucumber guts) | 14_animal_defences.py |

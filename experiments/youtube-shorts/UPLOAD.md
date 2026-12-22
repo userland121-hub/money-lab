@@ -1,7 +1,7 @@
 # Shorts upload kit
 
-Channels: **FUN FACTS** (Claude uploads via Claude in Chrome) · **FPV** (owner uploads manually).
-Fun facts channel so far: #08 (or #07). FPV channel: #09, #10.
+Channel: **Facts That Sound Fake** (@azzadazza3469, called "FUN FACTS" in the headings below). See `CHANNEL_NOTES.md` for
+channel settings, playlists and what is scheduled. FPV videos #09/#10 are retired.
 
 Three vertical Shorts (1080x1920, 27–36 s) in `videos/`, with a spoken voiceover and original background music.
 `make_shorts.py` rebuilds them; every number is computed in the script (credit-card loop checked
@@ -204,6 +204,21 @@ The superb lyrebird from Australia is one of the best copycats on Earth.
 Sources: Australian Museum, The Conversation ("Lyrebirds mimicking chainsaws: fact or lie?"), Cornell Lab of Ornithology.
 Which bird should I do next? New fact every day.
 #birds #animals #facts #australia
+```
+
+### [FUN FACTS] 14. `14-animal-defences.mp4`
+**Title:** This beetle makes toads PUKE 🤯 4 animal defences #shorts
+**Playlist:** Animal Facts That Sound Fake
+**Description:**
+```
+1. Bombardier beetles spray hot chemicals inside a toad's stomach, and the toad often throws them back up, alive (Kobe University study, 2018)
+2. Horned lizards squirt blood from their eyes to scare off coyotes and dogs
+3. A hagfish can fill a shark's gills with slime in under a second
+4. Sea cucumbers shoot out parts of their guts to escape, then grow them back
+
+Sources: National Geographic, Smithsonian, National Park Service, PBS NOVA.
+Which one would you pick? New fact every day.
+#animals #facts #nature #didyouknow
 ```
 
 ## After a week
