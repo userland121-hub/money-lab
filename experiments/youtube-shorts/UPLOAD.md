@@ -182,13 +182,28 @@ Which one broke your brain? New fact every day.
 Their gut walls are stiffer in some spots and stretchier in others, which squeezes the poop into corners (Georgia Tech study, 2021).
 
 1. Wombats poop cubes
-2. Sea otters hold hands while they sleep so they don't drift apart
+2. Sea otters sometimes hold paws while they nap so they don't drift apart (more often they wrap themselves in kelp)
 3. Flamingos are born grey and turn pink from the shrimp and algae they eat
 4. An octopus has three hearts and blue blood (its blood uses copper, not iron)
 
 Sources: National Geographic, PBS, Smithsonian, Live Science.
 Which one broke your brain? New fact every day.
 #animals #facts #nature #didyouknow
+```
+
+### [FUN FACTS] 13. `13-lyrebird.mp4`
+**Title:** This bird can copy a CHAINSAW 🤯 #shorts
+**Description:**
+```
+The superb lyrebird from Australia is one of the best copycats on Earth.
+- Lyrebirds have copied chainsaws, but the known chainsaw birds lived in zoos. Wild ones mostly copy other birds.
+- They also copy car engines and barking dogs
+- Up to 80% of the song is copied sounds
+- To show off, the male dances on a dirt mound and flips his tail over his head
+
+Sources: Australian Museum, The Conversation ("Lyrebirds mimicking chainsaws: fact or lie?"), Cornell Lab of Ornithology.
+Which bird should I do next? New fact every day.
+#birds #animals #facts #australia
 ```
 
 ## After a week

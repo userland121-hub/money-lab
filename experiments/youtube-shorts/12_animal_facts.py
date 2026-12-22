@@ -113,7 +113,7 @@ def end(im, t, f):
 if __name__ == "__main__":
     mo.render("12-animal-facts", [
         (3.5, hook, "Wombats poop cubes. Real cubes. Stay for number four, it's even weirder."),
-        (5, otters, "Sea otters hold hands while they sleep, so they don't drift apart."),
+        (5, otters, "Sea otters sometimes hold paws while they nap, so they don't drift apart."),
         (5.5, flamingo, "Flamingos are born grey. They turn pink from the shrimp and algae they eat."),
         (5, octopus, "And an octopus has three hearts... and blue blood."),
         (3, end, "Which one broke your brain?")],

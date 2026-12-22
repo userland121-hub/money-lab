@@ -27,6 +27,10 @@ The owner is not technical. They upload the finished video themselves; you make 
 - What big facts channels do (research 2026-12-22): the hook lands in the first ~2 seconds; on-screen text
   matters because many people scroll on mute; short punchy hooks; a curiosity gap ("and that's not even the
   weirdest one"). Copy formats, never other channels' videos, art or wording.
+- Test plan (from the owner's growth plan, 22 Dec): alternate single-animal Shorts and 4-fact lists for 10 videos,
+  animals only. Log stayed-to-watch, average % viewed, likes per 1,000 views and shares at day 7, then compare medians.
+- Don't overstate facts to make a hook: say "sometimes" when a behaviour is uncommon, and say when the famous
+  example was a zoo animal (e.g. the chainsaw lyrebirds).
 
 ## Accuracy rules (never break these)
 - Every fact must be confirmed by at least 2 independent sources, or computed in the script (then check it a second
