@@ -175,14 +175,16 @@ Which one broke your brain? New fact every day.
 #space #facts #science #didyouknow
 ```
 
-### [FUN FACTS] 12. `12-animal-facts.mp4`
-**Title:** Wombats poop CUBES 🤯 4 animal facts #shorts
+### [FUN FACTS] 12. `12-animal-facts.mp4` (v2: reordered, replaces the first #12)
+**Title:** Why do wombats poop CUBES? 🤯 #shorts
 **Description:**
 ```
-1. Wombats poop cubes. The cube shape forms inside their gut (Georgia Tech study, 2021)
-2. An octopus has three hearts and blue blood (its blood uses copper, not iron)
-3. Sea otters hold hands while they sleep so they don't drift apart
-4. Flamingos are born grey and turn pink from the shrimp and algae they eat
+Their gut walls are stiffer in some spots and stretchier in others, which squeezes the poop into corners (Georgia Tech study, 2021).
+
+1. Wombats poop cubes
+2. Sea otters hold hands while they sleep so they don't drift apart
+3. Flamingos are born grey and turn pink from the shrimp and algae they eat
+4. An octopus has three hearts and blue blood (its blood uses copper, not iron)
 
 Sources: National Geographic, PBS, Smithsonian, Live Science.
 Which one broke your brain? New fact every day.

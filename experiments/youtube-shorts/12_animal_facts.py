@@ -42,10 +42,9 @@ def hook(im, t, f):
     d = ImageDraw.Draw(im)
     wombat(d, 430, 1000, math.sin(t * 3) * 6)
     for k, (x, y) in enumerate(CUBES):
-        s = out_back((t - 0.15 - k * 0.22) / 0.3)
-        if s > 0: cube(d, x, y, s)
-    pop(im, t, 0.0, 470, "WOMBATS", font("Black", 150), WHITE)
-    pop(im, t, 0.25, 640, "POOP CUBES", font("Black", 120), GOLD)
+        cube(d, x, y, 1 + 0.05 * math.sin(t * 6 + k))           # cubes already on screen in frame 1
+    pop(im, t, -0.35, 470, "WOMBATS", font("Black", 150), WHITE)   # start < 0: fully visible at t=0
+    pop(im, t, -0.35, 640, "POOP CUBES", font("Black", 120), GOLD)
 
 # ---------- 1: octopus, 3 hearts, blue blood ----------
 def heart(d, x, y, s, c):
@@ -53,7 +52,7 @@ def heart(d, x, y, s, c):
            for a in [i / 40 * 2 * math.pi for i in range(41)]]
     d.polygon(pts, fill=c + (255,))
 def octopus(im, t, f):
-    badge(im, t, 1); d = ImageDraw.Draw(im); cx, cy = W / 2, 820
+    badge(im, t, 4); d = ImageDraw.Draw(im); cx, cy = W / 2, 820
     for k in range(8):                                                                           # tentacles
         base = cx - 140 + k * 40; pts = []
         for j in range(9):
@@ -113,10 +112,10 @@ def end(im, t, f):
 
 if __name__ == "__main__":
     mo.render("12-animal-facts", [
-        (3.5, hook, "Wombats poop cubes. Real cubes. And that's not even the weirdest one."),
-        (5, octopus, "An octopus has three hearts, and blue blood."),
+        (3.5, hook, "Wombats poop cubes. Real cubes. Stay for number four, it's even weirder."),
         (5, otters, "Sea otters hold hands while they sleep, so they don't drift apart."),
-        (5.5, flamingo, "And flamingos are born grey. They turn pink from the shrimp and algae they eat."),
+        (5.5, flamingo, "Flamingos are born grey. They turn pink from the shrimp and algae they eat."),
+        (5, octopus, "And an octopus has three hearts... and blue blood."),
         (3, end, "Which one broke your brain?")],
         ((10, 30, 45), (25, 70, 80)), "ANIMAL FACTS", "Sources: National Geographic, PBS, Smithsonian, Live Science.",
         gestures=[None, "point", "point", "point", "wave"])
