@@ -15,6 +15,18 @@ Early data: the math-style "sounds fake" Short (#08) beats space (#11); mix math
 - In `UPLOAD.md`, start each new section's heading with `[FUN FACTS]`.
 - Check `TOPICS.md` first and never repeat a topic.
 
+## CURRENT FORMAT (owner's brief, 24 Dec 2026): use this for every new video
+- Data at 24 Dec: math 54% stayed (best), space 42%, wombats 21%, lyrebird 26%, beetle 27%. The
+  "4 ___ FACTS THAT SOUND FAKE" card beat opening straight on an animal; the single-animal lyrebird lost viewers at 4-7 s.
+- Build with `ff.py` (see `15_math_a.py`): Max on screen from frame 1; hook card "4 [TOPIC] FACTS / THAT SOUND /
+  FAKE (red)" + "#4 is the craziest", no fact revealed; fact 1 starts at 3 s; facts 1-3 ~6-7 s each (claim, big
+  number/visual, one line of proof); fact 4 = strongest, 8-10 s, end on the payoff, no outro. 25-36 s total.
+- Something on screen changes every 1-2 s. Short spoken sentences.
+- Mostly math/number facts. Title style: "4 ___ facts that sound fake (but it's just math) #shorts".
+  Description lists the facts with sources/assumptions and ends with a question.
+- Never reuse a fact from TOPICS.md (incl. 42 folds, million vs billion seconds, birthday 23, 52-card deck).
+- Animal test (#18): if it keeps 40%+, keep some animal videos; if ~25%, drop animals.
+
 ## What the numbers taught us (update as data comes in)
 - #08 "4 facts that sound fake" (first upload, ~11 h): 649 views, 95% from the Shorts feed, **49.5% stayed to watch**,
   9 likes. The title-card opening lost half the viewers in the first second or two.

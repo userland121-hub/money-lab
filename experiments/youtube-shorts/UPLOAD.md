@@ -221,6 +221,66 @@ Which one would you pick? New fact every day.
 #animals #facts #nature #didyouknow
 ```
 
+### [FUN FACTS] 15. `15-math-a.mp4`
+**Title:** 4 facts that sound fake (but it's just math) Part 2 #shorts
+**Playlist:** Math Facts That Sound Fake
+**Description:**
+```
+1. 111,111,111 × 111,111,111 = 12,345,678,987,654,321
+2. 10! seconds (10×9×8×...×1 = 3,628,800 s) is exactly 6 weeks (6 × 7 × 86,400)
+3. 1 trillion seconds ≈ 31,700 years (1,000,000,000,000 ÷ 31,557,600 seconds in a year)
+4. 1 cent doubled every day: day 10 = $5.12, day 20 = $5,242.88, day 30 = $5,368,709.12 (assumes day 1 = 1 cent)
+
+Every number recalculated.
+Which one broke your brain?
+#math #facts #didyouknow #shorts
+```
+
+### [FUN FACTS] 16. `16-math-b.mp4`
+**Title:** 4 number facts that sound fake (but it's just math) #shorts
+**Playlist:** Math Facts That Sound Fake
+**Description:**
+```
+1. 142857 × 2, 3, 4, 5 or 6 gives the same digits in the same order, just rotated. × 7 = 999,999
+2. 0.999... repeating = exactly 1 (1/3 = 0.333..., and 3 × 1/3 = 1)
+3. A googol (1 followed by 100 zeros) is bigger than the number of atoms in the observable universe (about 10^80)
+4. Monty Hall: 3 doors, 1 car. If the host knows where the car is and always opens a goat door, switching wins 2 times out of 3
+
+Every number recalculated.
+Which one broke your brain?
+#math #facts #didyouknow #shorts
+```
+
+### [FUN FACTS] 17. `17-math-c.mp4`
+**Title:** 4 size facts that sound fake (but it's just math) #shorts
+**Playlist:** Math Facts That Sound Fake
+**Description:**
+```
+1. About 30 Earths fit in the gap between Earth and the Moon (384,400 km ÷ 12,742 km = 30.2)
+2. A billion $1 bills stacked up would be about 109 km tall (0.0043 inches each), past the 100 km line where space is usually said to begin
+3. Add 1 metre to a rope around Earth's equator and it sits about 16 cm off the ground all the way round (1 ÷ 2π = 0.159 m)
+4. Doubling rice on a chessboard (1, 2, 4, 8...) totals 2^64 − 1 = 18,446,744,073,709,551,615 grains: about 18.4 quintillion
+
+Sources: NASA planetary fact sheets, US Bureau of Engraving and Printing. Maths recalculated.
+Which one broke your brain?
+#math #facts #space #shorts
+```
+
+### [FUN FACTS] 18. `18-animal-test.mp4`
+**Title:** 4 animal facts that sound fake (but they're real) #shorts
+**Playlist:** Animal Facts That Sound Fake
+**Description:**
+```
+1. Koala fingerprints are almost impossible to tell apart from human ones under a microscope (University of Adelaide, 1996)
+2. Tardigrades survived the vacuum of space on the European Space Agency's FOTON-M3 mission in 2007
+3. A peacock mantis shrimp's club hits about 23 metres per second (over 80 km/h) (Nature, 2004)
+4. Greenland sharks live for centuries. The largest studied was about 390 years old (range 272-512). Even at 272 years, it was born before the USA existed (Science, 2016)
+
+Sources: PBS NOVA, Live Science, ESA, National Geographic, UC Berkeley, Science.
+Which one broke your brain?
+#animals #facts #nature #shorts
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.
