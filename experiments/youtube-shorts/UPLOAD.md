@@ -297,6 +297,26 @@ How long do you think you'd last?
 #space #facts #science #shorts
 ```
 
+### [FUN FACTS] 20. `20-space-story.mp4` (longer story version, ~72 s)
+**Title:** What happens if you go to space WITHOUT a suit? (second by second) #shorts
+**Playlist:** Space Facts That Sound Fake
+**Description:**
+```
+Second 1: you don't explode. Your skin is tough enough to hold you together.
+Rule 1: breathe out. Holding your breath could tear your lungs as the air inside expands.
+Second 5: the spit on your tongue boils, but it isn't hot. With almost no air pressure, water boils at body temperature.
+You can't be heard screaming: sound needs air.
+You don't freeze quickly: with no air around you, heat leaves your body slowly.
+Your body swells as water under your skin turns to vapour.
+Around second 15: no oxygen reaches your brain and you black out (sources say 10-15 seconds).
+Pulled back in within about 90 seconds, you'd most likely recover. In tests, dogs survived up to 90 seconds; 2 minutes or more was often deadly.
+
+Timings are approximate and vary between sources.
+Sources: Scientific American, Space.com, Live Science, NPR, Aerospaceweb.
+How long would you last?
+#space #facts #science #shorts
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

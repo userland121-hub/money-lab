@@ -29,6 +29,10 @@ Early data: the math-style "sounds fake" Short (#08) beats space (#11); mix math
 - Format test (#19): "Would you survive...? (second by second)" ticking clock, real science only (no fiction).
   Big what-if Shorts (e.g. a ~30M-view "What if humans had..." Short) open with "If..."/"When..."; #19 opens
   "If you got thrown into space without a suit...". Compare its stayed-to-watch with the 4-facts videos.
+- Story mode (#20, owner asked for better animation and longer videos): `mo.render(..., story=True)` lets each scene
+  draw Max itself (`max_sprite`/`put_max` in `20_space_story.py`, lip-synced via `mo.MOUTH`), with full backgrounds,
+  so Max acts in the story (floating, tumbling, swelling, rescued). ~60-75 s. Compare its stayed-to-watch and
+  average % viewed with the short versions before switching.
 
 ## What the numbers taught us (update as data comes in)
 - #08 "4 facts that sound fake" (first upload, ~11 h): 649 views, 95% from the Shorts feed, **49.5% stayed to watch**,

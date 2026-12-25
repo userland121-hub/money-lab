@@ -108,18 +108,20 @@ def pops(secs, times, sr=44100):
         j = min(len(out), i + n); out[i:j] += snd[: j - i]
     return out
 
-def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures=None):
+MOUTH = 0.0                                               # story mode: Max's mouth openness for the current frame
+
+def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures=None, story=False):
     """scenes: (min_seconds, draw(im, t, f), narration). draw gets an RGBA frame and scene-local time."""
     os.makedirs("out", exist_ok=True)
     voice = [ms.speak(text)[0] for _, _, text in scenes]
     durs = [max(sec, len(a) / 24000 + 0.45) for (sec, _, _), a in zip(scenes, voice)]
     starts = [sum(durs[:i]) for i in range(len(durs))]; total = sum(durs)
     timing = [word_times(text, 0.12, len(a) / 24000) for (_, _, text), a in zip(scenes, voice)]
-    if gestures:                                          # cartoon host: per-frame mouth from each line's loudness
+    if gestures or story:                                 # cartoon host: per-frame mouth from each line's loudness
         import host
         mouths = [host.envelope(a) for a in voice]
     bg = make_bg(*bg_colors); tagL = text_layer(tag, font("Black", 40), accent); foot = font("SemiBold", 32)
-    global _SCENE_T0; POP_TIMES.clear(); silent = f"out/{name}.silent.mp4"
+    global _SCENE_T0, MOUTH; POP_TIMES.clear(); silent = f"out/{name}.silent.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", silent],
                          stdin=subprocess.PIPE)
@@ -136,6 +138,8 @@ def render(name, scenes, bg_colors, tag, footer, accent=(255, 196, 61), gestures
             im.alpha_composite(hostim, (0, 1500 - hostim.height))
             captions(im, lt, timing[i], y=1150, cx=730, per=2, maxw=600)
         else:
+            if story:                                       # scenes draw Max themselves, lip-synced via MOUTH
+                fi = int((lt - 0.12) * FPS); MOUTH = float(mouths[i][fi]) if 0 <= fi < len(mouths[i]) else 0.0
             scenes[i][1](im, lt, lt / durs[i])
             captions(im, lt, timing[i])
         paste_center(im, tagL, W / 2, 250)
