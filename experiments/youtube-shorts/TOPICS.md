@@ -20,3 +20,4 @@
 | 16 | 2026-12-24 | math | brief format | 142857, 0.999...=1, googol vs atoms, Monty Hall | 16_math_b.py |
 | 17 | 2026-12-24 | math | brief format | 30 Earths to Moon, billion $1 bills 109 km, rope +1 m = 16 cm, chessboard rice | 17_math_c.py |
 | 18 | 2026-12-24 | animals (test) | brief format | koala prints, tardigrades in space, mantis shrimp punch, Greenland shark age | 18_animal_test.py |
+| 19 | 2026-12-25 | space | would-you-survive / second-by-second | space without a suit: no explosion, saliva boils, blackout ~15 s, recovery under ~90 s | 19_space_survive.py |

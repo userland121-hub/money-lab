@@ -281,6 +281,22 @@ Which one broke your brain?
 #animals #facts #nature #shorts
 ```
 
+### [FUN FACTS] 19. `19-space-survive.mp4` ("would you survive" format test)
+**Title:** Would you survive in space without a suit? (second by second) #shorts
+**Playlist:** Space Facts That Sound Fake
+**Description:**
+```
+Second 1: you don't explode. Your skin holds you together, and your blood doesn't boil inside you.
+Second 5: moisture on your tongue starts to bubble and boil, without getting hot.
+Around second 15: no oxygen reaches your brain, and you black out (sources say 10-15 seconds).
+Second 90: people and animals pulled back in within about 90 seconds have usually recovered.
+
+Timings are approximate and vary between sources.
+Sources: Live Science, Space.com, NPR, IFLScience, NASA experts quoted by Nature World News.
+How long do you think you'd last?
+#space #facts #science #shorts
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

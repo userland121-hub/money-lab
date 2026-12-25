@@ -26,6 +26,9 @@ Early data: the math-style "sounds fake" Short (#08) beats space (#11); mix math
   Description lists the facts with sources/assumptions and ends with a question.
 - Never reuse a fact from TOPICS.md (incl. 42 folds, million vs billion seconds, birthday 23, 52-card deck).
 - Animal test (#18): if it keeps 40%+, keep some animal videos; if ~25%, drop animals.
+- Format test (#19): "Would you survive...? (second by second)" ticking clock, real science only (no fiction).
+  Big what-if Shorts (e.g. a ~30M-view "What if humans had..." Short) open with "If..."/"When..."; #19 opens
+  "If you got thrown into space without a suit...". Compare its stayed-to-watch with the 4-facts videos.
 
 ## What the numbers taught us (update as data comes in)
 - #08 "4 facts that sound fake" (first upload, ~11 h): 649 views, 95% from the Shorts feed, **49.5% stayed to watch**,
