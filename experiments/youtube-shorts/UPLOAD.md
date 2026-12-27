@@ -317,6 +317,38 @@ How long would you last?
 #space #facts #science #shorts
 ```
 
+### [FUN FACTS] 21. `21-math-d.mp4`
+**Title:** Pizza, light and a puzzle cube: 4 facts that sound fake (but it's just math) #shorts
+**Playlist:** Math Facts That Sound Fake
+**Description:**
+```
+1. One 18-inch pizza has more pizza than two 12-inch pizzas: π × 9² = 254 sq in vs 2 × π × 6² = 226 sq in
+2. 12,345,679 (no 8) × 9 = 111,111,111 (and × 81 = 999,999,999)
+3. Light could go around the Earth about 7.5 times in one second (299,792 km/s ÷ 40,075 km)
+4. A Rubik's Cube can be mixed up 43,252,003,274,489,856,000 ways (8! × 3^7 × 12! × 2^11 ÷ 2). Only one is solved.
+
+Assumptions: round pizzas of the same thickness; speed of light in a vacuum, skimming the equator; a standard 3x3 cube.
+Every number recalculated.
+Which one broke your brain?
+#math #facts #didyouknow #shorts
+```
+
+### [FUN FACTS] 22. `22-math-e.mp4`
+**Title:** Lottery, luck and infinity: 4 facts that sound fake (but it's just math) #shorts
+**Playlist:** Math Facts That Sound Fake
+**Description:**
+```
+1. Powerball jackpot odds are 1 in 292,201,338 (5 numbers from 69, then 1 from 26). One ticket a week, you'd expect a jackpot about once every 5.6 million years.
+2. A one-in-a-million chance happens to about 8,200 people on Earth (8.2 billion ÷ 1,000,000)
+3. There are exactly as many even numbers as whole numbers: pair every number n with 2n and nothing is left over
+4. $100 at 10% a year for 50 years grows to $11,739 (100 × 1.1^50). Without compounding: $600.
+
+Assumptions: current Powerball rules; world population about 8.2 billion (UN estimate); 10% is an example, not advice.
+Every number recalculated.
+Which one broke your brain?
+#math #facts #didyouknow #shorts
+```
+
 ## After a week
 Write down each video's views and "swiped away vs. viewed" percentage (Studio → Analytics) in
 `tracking/`. Make more of whichever topic did best.

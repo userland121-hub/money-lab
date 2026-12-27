@@ -13,13 +13,13 @@ BG = ((14, 18, 40), (40, 30, 80))
 
 def disc(d, x, y, r, c, a=255): d.ellipse([x - r, y - r, x + r, y + r], fill=tuple(c) + (a,))
 
-def hook(topic):
+def hook(topic, tease="#4 is the craziest"):
     def draw(im, t, f):
         pop(im, t, -0.35, 430, f"4 {topic} FACTS", font("Black", 100 if len(topic) < 8 else 80), WHITE)
         pop(im, t, -0.35, 560, "THAT SOUND", font("Black", 100), WHITE)
         k = 1 + 0.06 * math.sin(t * 9)                                    # FAKE pulses so the frame keeps moving
         paste_center(im, text_layer("FAKE", font("Black", 230), RED), W / 2, 760, k, 1.0, math.sin(t * 4) * 3)
-        pop(im, t, 1.0, 980, "#4 is the craziest", font("Bold", 66), GOLD)
+        pop(im, t, 1.0, 980, tease, font("Bold", 66), GOLD)
     return draw
 
 def badge(im, t, k): pop(im, t, 0.0, 380, f"#{k}", font("Black", 96), GOLD)

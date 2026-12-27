@@ -53,7 +53,7 @@ All at 6:00 PM New York = 9:30 AM next day Adelaide.
 | 18 | 4 animal facts that sound fake (format test) | 28 Dec | Scheduled | | |
 | 20 | What happens if you go to space WITHOUT a suit? (72 s story) | 29 Dec | Scheduled | | |
 
-- **Next free slot: 30 Dec, 6:00 PM New York.**
+- **Next free slot: 30 Dec, 6:00 PM New York.** Ready to upload: #21 (30 Dec) and #22 (31 Dec), maths.
 - #19 (`19-space-survive.mp4`, 32 s) is NOT uploaded. It covers the same topic as #20 (short version), so only
   post it later as a deliberate length test, not right after #20.
 - Full analytics write-up: `ANALYTICS_NOTES.md`. Re-check #16, #17, #18, #20 around 31 Dec - 1 Jan.

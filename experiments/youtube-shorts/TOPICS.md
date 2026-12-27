@@ -22,3 +22,5 @@
 | 18 | 2026-12-24 | animals (test) | brief format | koala prints, tardigrades in space, mantis shrimp punch, Greenland shark age | 18_animal_test.py |
 | 19 | 2026-12-25 | space | would-you-survive / second-by-second | space without a suit: no explosion, saliva boils, blackout ~15 s, recovery under ~90 s | 19_space_survive.py |
 | 20 | 2026-12-25 | space | story mode (Max in the scenes), ~72 s | space without a suit, longer story version of #19 | 20_space_story.py |
+| 21 | 2026-12-27 | math | #15 format, strongest first | 18in vs 2x12in pizza, 12345679x9, light 7.5 laps/s, Rubik's 43 quintillion | 21_math_d.py |
+| 22 | 2026-12-27 | math | #15 format, strongest first | Powerball 5.6M years, 1-in-a-million = 8,200 people, evens = whole numbers, $100 compounding | 22_math_e.py |
