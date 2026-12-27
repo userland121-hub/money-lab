@@ -36,20 +36,27 @@ Put this next to UPLOAD.md in `experiments/youtube-shorts/`.
   Default description left **empty** on purpose, because UPLOAD.md descriptions
   already end with "New fact every day." and a default would duplicate it.
 
-## Shorts on the channel
+## Shorts on the channel (updated 27 Dec 2026)
 
-| # | Title | Status (New York time) | Views at 22 Dec |
-|---|---|---|---|
-| 08 | 4 facts that sound fake (but it's just math) #shorts | Public, 21 Dec | 1,246 |
-| 11 | 4 space facts that sound fake 🤯 #shorts | Public, 22 Dec (went live earlier than its 6 PM schedule) | 373 |
-| 12 | Why do wombats poop CUBES? 🤯 #shorts (v2) | Scheduled 23 Dec 6:00 PM | 2 |
-| 13 | This bird can copy a CHAINSAW 🤯 #shorts | Scheduled 24 Dec 6:00 PM | 0 |
+All at 6:00 PM New York = 9:30 AM next day Adelaide.
 
-- The first #12 ("Wombats poop CUBES 🤯 4 animal facts #shorts") was deleted
-  and replaced by v2.
-- **Next free schedule slot: 25 Dec, 6:00 PM New York.**
-- Early signal: math (#08) is clearly beating space (#11). Make more math-style
-  "sounds fake" facts.
+| # | Title | New York date | Status on 27 Dec | Views 27 Dec | Stayed (to 25 Dec) |
+|---|---|---|---|---|---|
+| 08 | 4 facts that sound fake (but it's just math) | 21 Dec | Public | 1,252 | 54.0% |
+| 11 | 4 space facts that sound fake | 22 Dec | Public | 485 | 42.8% |
+| 12 | Why do wombats poop CUBES? (v2) | 23 Dec | Public | 334 | 21.7% |
+| 13 | This bird can copy a CHAINSAW | 24 Dec | Public | 273 | 25.0% |
+| 14 | This beetle makes toads PUKE | (24-25 Dec) | Public | 263 | 21.7% |
+| 15 | 4 facts that sound fake (but it's just math) Part 2 | 25 Dec | Public | 1,077 | 54.3% (98.1% avg watched) |
+| 16 | 4 number facts that sound fake | 26 Dec | Public | 185-225 | no data yet |
+| 17 | 4 size facts that sound fake | 27 Dec | Scheduled | | |
+| 18 | 4 animal facts that sound fake (format test) | 28 Dec | Scheduled | | |
+| 20 | What happens if you go to space WITHOUT a suit? (72 s story) | 29 Dec | Scheduled | | |
+
+- **Next free slot: 30 Dec, 6:00 PM New York.**
+- #19 (`19-space-survive.mp4`, 32 s) is NOT uploaded. It covers the same topic as #20 (short version), so only
+  post it later as a deliberate length test, not right after #20.
+- Full analytics write-up: `ANALYTICS_NOTES.md`. Re-check #16, #17, #18, #20 around 31 Dec - 1 Jan.
 
 ## Upload workflow notes (for whoever uploads next)
 
